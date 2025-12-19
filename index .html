@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Market | Shop Foodstuff Online</title>
+    <style>
+        /* --- 1. CORE STYLES --- */
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #f9f9f9; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+        }
+        
+        /* Header & Logo */
+        header { 
+            background: #2e7d32; 
+            color: white; 
+            padding: 0.5rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        }
+
+        .logo-link { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 60px; width: auto; object-fit: contain; background: white; border-radius: 5px; padding: 2px; }
+        
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; }
+
+        /* Cart Circle Badge */
+        #cart-count { 
+            background: #ff9800; 
+            color: white; 
+            padding: 2px 8px; 
+            border-radius: 50%; 
+            font-size: 0.8rem; 
+            margin-left: 4px; 
+            display: inline-block; 
+            min-width: 12px; 
+            text-align: center; 
+            font-weight: bold; 
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center; height: 50vh; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 0 20px;
+        }
+
+        /* --- 3. PRODUCT GRID & ANIMATIONS --- */
+        .section-title { text-align: center; margin-top: 50px; font-size: 2.2rem; color: #2e7d32; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; padding: 40px 5%; }
+        
+        .food-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #eee; text-align: center; }
+        .food-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .price { color: #2e7d32; font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+
+        /* Animation: Fade Up on Scroll */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Dual Buttons */
+        .btn-container { display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 12px 5px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 0.9rem; transition: 0.3s; cursor: pointer; border: none; }
+        .pay-btn { background: #011b33; color: white; } /* Paystack Blue */
+        .wa-btn { background: #25d366; color: white; } /* WhatsApp Green */
+        .btn:hover { opacity: 0.8; transform: scale(1.02); }
+
+        /* --- 4. CONTACT & HOURS --- */
+        .contact-container { background: #eee; padding: 60px 5%; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+        .contact-form { background: white; padding: 30px; border-radius: 10px; width: 100%; max-width: 500px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .submit-btn { background: #ff9800; color: white; border: none; width: 100%; padding: 15px; font-weight: bold; cursor: pointer; border-radius: 5px; }
+
+        .hours-table { border-collapse: collapse; width: 100%; background: white; border-radius: 10px; overflow: hidden; margin-top: 20px; }
+        .hours-table th, .hours-table td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+        .hours-table th { background-color: #2e7d32; color: white; }
+
+        /* --- 5. EXTRAS --- */
+        /* Scroll To Top Button */
+        #scrollTopBtn { 
+            position: fixed; bottom: 90px; right: 20px; 
+            display: none; background: #2e7d32; color: white; 
+            border: none; padding: 10px 15px; border-radius: 5px; 
+            cursor: pointer; z-index: 99; font-weight: bold; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-link">
+            <img src="C:\Users\HP\Downloads\Logo.jpg" alt="Fresh Market Logo" class="logo-img">
+        <nav>
+            <a href="#shop">Shop</a> 
+            <a href="#contact">Order (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Lempeth Foodstuff</h1>
+        <p>Fresh,selected and fine product</p>
+    </section>
+
+    <h2 class="section-title" id="shop">Our Products</h2>
+    <div class="product-grid">
+        <div class="food-card">
+            <img src="C:\Users\HP\Downloads\Freshly Ogbono - 6oz Nigeria Ogbono_Africa_Dried….jpg" alt="0gbono">
+            <div class="card-content">
+                <h3>Fresh ogbono</h3>
+                <p class="price">₦5,000 / Basket</p>
+                <div class="btn-container">
+                    <a href="https://wa.me/2348068559152?text=Hi, I want to ask about the ogbono " class="btn wa-btn buy-btn">Order on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+         <div class="food-card">
+            <img src="C:\Users\HP\Downloads\Dried Watermelon Seed Whole Deskinned Skin Removed….jpg" alt="melon">
+            <div class="card-content">
+                <h3>Fresh melon</h3>
+                <p class="price">₦45,000 / Bag</p>
+                <div class="btn-container">
+                    <a href="https://wa.me/2348068559152?text=Hi, I want to ask about the melon" class="btn wa-btn buy-btn">Order on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="food-card">
+            <img src="C:\Users\HP\Downloads\Dried Mexican Sweet Paprika Powder Indulge your….jpg" alt="pepper">
+            <div class="card-content">
+                <h3>hot dry grinded pepper</h3>
+                <p class="price">₦45,000</p>
+                <div class="btn-container">
+                       <a href="https://wa.me/2348068559152?text=Hi, I want to ask about the hot dry grinded pepper" class="btn wa-btn buy-btn">Order on WhatsApp</a>
+                </div>   
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="C:\Users\HP\Downloads\I just added a new item to eBay, Whole CRAYFISH….jpg" alt="Vegetables">
+            <div class="card-content">
+                <h3>crayfish</h3>
+                <p class="price">₦2,500</p>
+                <div class="btn-container">
+                   <a href="https://wa.me/2348068559152?text=Hi, I want to ask about the crayfish" class="btn wa-btn buy-btn">Order on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="contact-container" id="contact">
+        <form action="https://formspree.io/f/xjgbkyln" method="POST" class="contact-form">
+            <h2 style="color: #2e7d32; text-align: center;">Delivery Info</h2>
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="address" placeholder="Delivery Address" required>
+            <textarea name="message" placeholder="Extra notes (e.g., 'Call me when near the gate')" rows="4"></textarea>
+            <button type="submit" class="submit-btn">Send Delivery Info</button>
+        </form>
+
+        <div style="max-width: 400px; width: 100%;">
+            <h3 style="color: #2e7d32;">Opening Hours</h3>
+            <table class="hours-table">
+                <tr><td>Mon - Fri</td><td>8:00 AM - 6:00 PM</td></tr>
+                <tr><td>Saturday</td><td>9:00 AM - 4:00 PM</td></tr>
+                <tr><td>Sunday</td><td style="color:red">Closed</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Top</button>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Fresh Market. Built for quality.</p>
+    </footer>
+
+    <script>
+        // 1. Auto-update Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Cart Count Logic
+        let count = 0;
+        const cartDisplay = document.getElementById('cart-count');
+        
+        // Listen for clicks on any "WhatsApp" button
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                count++;
+                cartDisplay.textContent = count;
+                
+                // Visual feedback (Flash the number)
+                cartDisplay.style.transform = "scale(1.5)";
+                setTimeout(() => { cartDisplay.style.transform = "scale(1)"; }, 200);
+            });
+        });
+
+        // 3. Scroll Effects (Reveal + Top Button)
+        window.onscroll = function() {
+            // Logic for "Top" button visibility
+            const btn = document.getElementById("scrollTopBtn");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+            
+            // Logic for Reveal Animation
+            reveal(); 
+        };
+
+        // 4. Reveal Function
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        
+        // Run once on load just in case
+        reveal();
+    </script>
+
+    </body>
+</html>
